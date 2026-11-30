@@ -868,28 +868,34 @@ td.mitte { font-weight: 700; color: var(--richtig); }
 #kachelkarte .k-hier { font-size: calc(10px / var(--z, 1)); }
 #kachelkarte .k-meer { font-size: calc(16px / var(--z, 1)); }
 #kachelkarte .k-punkt { r: calc(10px / var(--z, 1)); }
-.zoom-knoepfe {
-  position: absolute; right: 10px; top: 10px; display: flex; flex-direction: column; align-items: center; gap: 4px;
-  background: rgba(255,255,255,.92); border: 1px solid var(--rand); border-radius: 12px; padding: 5px;
-  box-shadow: 0 4px 14px rgba(18,53,91,.15);
+.zoom-anzeige {
+  position: absolute; right: 10px; top: 10px; pointer-events: none;
+  background: rgba(255,255,255,.9); border: 1px solid var(--rand); border-radius: 999px; padding: 3px 10px;
+  font-size: .75rem; font-weight: 700; color: var(--grau); font-variant-numeric: tabular-nums;
 }
-.zoom-knoepfe button {
-  width: 34px; height: 34px; border-radius: 9px; border: none; background: var(--hintergrund); color: var(--navy);
-  font: inherit; font-size: 1.3rem; font-weight: 700; line-height: 1; cursor: pointer; transition: background .15s;
+.europa-bereich.gesperrt .zoom-anzeige { display: none; }
+
+/* Kleinstaaten: weit weg ein Kreis, nah dran die echte Fläche mit Kürzel */
+#kachelkarte .k-klein .k-flaeche-klein { stroke-width: 1.2 !important; }
+#kachelkarte .k-klein .k-code-gross {
+  font-family: var(--titel); font-weight: 700; opacity: 0;
+  font-size: calc(15px / var(--z, 1)); stroke-width: calc(2.2px / var(--z, 1));
 }
-.zoom-knoepfe button:hover:not(:disabled) { background: var(--blau-hell); }
-.zoom-knoepfe button:disabled { opacity: .35; cursor: default; }
-#zoom-anzeige { font-size: .7rem; font-weight: 700; color: var(--grau); min-width: 36px; text-align: center; }
-.zoom-hinweis {
-  position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); pointer-events: none;
-  background: rgba(18,53,91,.88); color: #fff; font-size: .85rem; border-radius: 10px; padding: 6px 12px;
-  opacity: 0; transition: opacity .25s; white-space: nowrap;
+#kachelkarte .k-klein .k-punkt, #kachelkarte .k-klein .k-code { transition: opacity .25s; }
+#kachelkarte .k-klein.gross-genug .k-punkt, #kachelkarte .k-klein.gross-genug .k-code,
+#kachelkarte .k-klein.gross-genug .k-schloss { opacity: 0; pointer-events: none; }
+#kachelkarte .k-klein.gross-genug:not(.verdeckt) .k-code-gross { opacity: 1; }
+
+/* Freischalten: Länder bleiben grau, bis der Glanzstreifen über sie hinweggeht */
+#kachelkarte .kachel.verdeckt .k-form { fill: #d5dbe3; }
+#kachelkarte .glanz { pointer-events: none; visibility: hidden; }
+#kachelkarte .glanz.laeuft { visibility: visible; }
+#kachelkarte .glanz-band { transform: translateX(0) skewX(-12deg); }
+#kachelkarte .glanz.laeuft .glanz-band { animation: glanz-zug var(--glanz-dauer, 2.2s) linear forwards; }
+@keyframes glanz-zug {
+  from { transform: translateX(0) skewX(-12deg); }
+  to { transform: translateX(var(--glanz-weg, 1500px)) skewX(-12deg); }
 }
-.zoom-hinweis.sichtbar { opacity: 1; }
-.zoom-hinweis kbd { font: inherit; font-weight: 700; background: rgba(255,255,255,.18); border-radius: 4px; padding: 0 5px; }
-@media (max-width: 600px) { .zoom-hinweis { white-space: normal; width: 80%; text-align: center; } }
-.zoom-tipp { font-size: .8rem; color: var(--grau); margin: 6px 0 0; }
-.europa-bereich.gesperrt .zoom-knoepfe { display: none; }
 
 /* ---------- Ausführlicher Steckbrief ---------- */
 .sb-daten { grid-template-columns: 1fr 2fr; margin-bottom: 14px; }
@@ -938,3 +944,17 @@ nav a.gesperrt-link, nav a.nav-knopf.gesperrt { opacity: .7; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }
+
+/* ---------- Flaggen in den Steckbriefen ---------- */
+.flagge {
+  display: block; flex: none; width: 64px; height: 48px; object-fit: cover; border-radius: 6px; background: #fff;
+  box-shadow: 0 0 0 2px rgba(255,255,255,.9), 0 4px 10px rgba(0,0,0,.22);
+}
+.panel-flagge { margin-left: auto; }
+.flagge-ersatz {
+  display: grid; place-items: center; background: rgba(255,255,255,.22); color: #fff;
+  font-family: var(--titel); font-weight: 700; font-size: 1.3rem; box-shadow: none;
+}
+.panel-kopf-text { min-width: 0; }
+@media (max-width: 420px) { .flagge { width: 52px; height: 39px; } }
+#kachelkarte .landmasse { fill: #fff; stroke: none; pointer-events: none; }

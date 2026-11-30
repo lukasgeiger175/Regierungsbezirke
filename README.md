@@ -5,7 +5,7 @@ Eine Lernwebsite für ein Uni-Seminar mit zwei Themen, die gleich aufgebaut sind
 ## Startseite: Deutschlands Nachbarländer und Europa
 
 1. **Infoseite** (`index.html`): Gemeinsamkeiten-Treppe (EU, Euro, Sprache), Klapp-Karten zum Thema Grenze, Himmelsrichtungs-Kompass mit Rhein, interaktive Karte mit Entdecker-Pass (9 Stempel) und sortierbare Vergleichstabelle.
-   Mit allen 9 Stempeln wird **„Ganz Europa entdecken“** freigeschaltet: eine echte Europakarte mit allen übrigen Ländern (inkl. Kleinstaaten), einfärbbar nach Teilräumen, EU-Mitgliedern und Euro-Ländern. Die Karte lässt sich zoomen (Knöpfe + / −, Strg/⌘ + Mausrad, Doppelklick, Ziehen, auf dem Handy mit zwei Fingern), und jedes Land hat einen Steckbrief mit Hauptstadt, Sprache, Währung, Fläche, Einwohnern, Rangplatz in Europa und zwei Fun-Facts. Zusätzlich wird in der Vergleichstabelle der Reiter „Ganz Europa“ (47 Länder) freigeschaltet.
+   Mit allen 9 Stempeln wird **„Ganz Europa entdecken“** freigeschaltet: eine echte Europakarte mit allen übrigen Ländern (inkl. Kleinstaaten), einfärbbar nach Teilräumen, EU-Mitgliedern und Euro-Ländern. Die Karte lässt sich zoomen (Strg/⌘ + Mausrad, Doppelklick, Ziehen, auf dem Handy mit zwei Fingern; oben rechts steht die Zoomstufe in Prozent). Kleinstaaten sind von weitem als Kreis markiert und zeigen beim Heranzoomen ihre echten Grenzen. Beim Freischalten läuft ein Glanzstreifen einmal von West nach Ost über die Karte. Jedes Land hat einen Steckbrief mit Flagge, Hauptstadt, Sprache, Währung, Fläche, Einwohnern, Rangplatz in Europa und zwei Fun-Facts. Zusätzlich wird in der Vergleichstabelle der Reiter „Ganz Europa“ (47 Länder) freigeschaltet.
 2. **Quizseite** (`quiz-nachbarlaender.html`): 10 Fragen, freigeschaltet mit allen 9 Stempeln, Auswertung in vier Stufen.
 3. **Europa-Quiz** (`quiz-europa.html`): 10 zufällige Fragen aus 30 (Hauptstädte, Rekorde, Fun-Facts aus den Steckbriefen), wird zusammen mit „Ganz Europa“ freigeschaltet.
 
@@ -41,3 +41,4 @@ Die Seite wird über GitHub Pages veröffentlicht (Settings → Pages).
 - Europakarte: Natural Earth (gemeinfrei), vereinfacht; Krim der Ukraine zugeordnet
 - Karten Bayern und Nachbarländer sowie Symbole: eigene, vereinfachte Darstellung (direkt als SVG eingebaut, keine Bilddateien nötig)
 - Einwohner der übrigen Länder Europas: Eurostat 2025, sonst UN-Schätzung 2025
+- Flaggen: Paket „flag-icons“ (MIT-Lizenz), geladen über das jsDelivr-CDN; ohne Internet erscheint stattdessen das Länderkürzel
