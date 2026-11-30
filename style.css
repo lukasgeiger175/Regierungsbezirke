@@ -656,6 +656,154 @@ header.kopf-europa {
 .themen-pfeil { font-size: 1.6rem; color: var(--blau); transition: transform .2s; }
 .themen-wechsel:hover .themen-pfeil { transform: translateX(4px); }
 
+/* ---------- Ganz Europa: Kachelkarte ---------- */
+.neu-etikett {
+  display: none; vertical-align: middle; margin-left: 8px; font-family: "Source Sans 3", system-ui, sans-serif;
+  font-size: .8rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+  background: #f2b51b; color: #3d2c00; border-radius: 999px; padding: 3px 10px;
+}
+.europa-bereich.frei .neu-etikett { display: inline-block; animation: huepfen .6s cubic-bezier(.3,1.6,.5,1) 3; }
+.europa-huelle { position: relative; overflow: hidden; padding: 18px 20px 20px; }
+.europa-werkzeuge { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 14px; }
+.werkzeug-etikett { font-size: .85rem; font-weight: 700; color: var(--grau); margin-right: 2px; }
+.modus-knopf {
+  font: inherit; font-size: .92rem; font-weight: 600; cursor: pointer; border-radius: 999px; padding: 5px 14px;
+  border: 2px solid var(--rand); background: #fff; color: var(--navy); transition: all .2s;
+}
+.modus-knopf:hover:not(:disabled) { border-color: var(--blau); }
+.modus-knopf[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+.modus-knopf:disabled { opacity: .45; cursor: default; }
+.europa-fortschritt { margin-left: auto; display: flex; align-items: center; gap: 10px; font-size: .88rem; font-weight: 600; color: var(--grau); }
+.europa-balken { width: 120px; height: 10px; border-radius: 999px; background: var(--hintergrund); overflow: hidden; }
+.europa-balken i { display: block; height: 100%; width: 0; border-radius: inherit;
+  background: linear-gradient(90deg, #2a9d8f, #3a5fc9); transition: width .6s cubic-bezier(.2,.8,.2,1); }
+
+.europa-raster { display: grid; gap: 18px; grid-template-columns: 1fr; align-items: start; }
+@media (min-width: 880px) { .europa-raster { grid-template-columns: 1.45fr 1fr; } }
+#kachelkarte { display: block; width: 100%; height: auto; overflow: visible; }
+
+.kachel { cursor: pointer; --kfarbe: #d5dbe3; outline: none; }
+.kachel .k-form {
+  fill: var(--kfarbe); stroke: #fff; stroke-width: 2;
+  transition: fill .55s ease, stroke .2s, filter .2s; transition-delay: inherit;
+}
+.kachel text { pointer-events: none; text-anchor: middle; fill: #fff; transition: opacity .25s, fill .4s; }
+.kachel .k-code { font-family: var(--titel); font-weight: 700; }
+.k-klein .k-code { font-size: 9.5px; font-family: "Source Sans 3", system-ui, sans-serif; }
+.kachel .k-name { font-size: 7.6px; font-weight: 700; letter-spacing: .01em; }
+.kachel .k-schloss { font-family: var(--titel); font-size: 22px; font-weight: 700; fill: #9aa6b4; opacity: 0; }
+.k-klein .k-schloss { font-size: 12px; }
+.kachel .k-haken { font-size: 11px; font-weight: 700; opacity: 0; }
+.kachel .k-hier { font-size: 6.6px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; fill: #f2b51b; }
+.kachel.hell text { fill: #5b6876; }
+.kachel.hell .k-hier { fill: #b8860b; }
+.kachel.verdeckt .k-code, .kachel.verdeckt .k-name { opacity: 0; }
+.kachel.verdeckt .k-schloss { opacity: 1; }
+.kachel.angeschaut:not(.verdeckt) .k-haken { opacity: .95; }
+.kachel.heimat .k-form { stroke: #f2b51b; stroke-width: 3.5; }
+.kachel.nachbar:not(.nachbar-offen) .k-form { stroke: #c9d2dc; stroke-dasharray: 4 3; }
+.kachel:hover .k-form, .kachel:focus-visible .k-form { filter: brightness(1.1) drop-shadow(0 4px 6px rgba(18,53,91,.25)); }
+.kachel:focus-visible .k-form { stroke: var(--navy); stroke-width: 3; }
+.kachel.aktiv .k-form { stroke: var(--navy); stroke-width: 3.5; filter: drop-shadow(0 6px 10px rgba(18,53,91,.3)); }
+.kachel .k-form, .kachel { transform-box: fill-box; transform-origin: center; }
+.kachel.aufdecken { animation: kachel-drehen .62s cubic-bezier(.3,.7,.3,1); }
+@keyframes kachel-drehen {
+  0% { transform: scaleX(1); }
+  42% { transform: scaleX(0) translateY(-6px); }
+  58% { transform: scaleX(0) translateY(-6px); }
+  80% { transform: scaleX(1.12) translateY(-3px); }
+  100% { transform: scaleX(1) translateY(0); }
+}
+.kachel.pulsieren { animation: kachel-puls .9s ease-out; }
+@keyframes kachel-puls { 0%, 100% { transform: scale(1); } 40% { transform: scale(1.12); } }
+.kachel.antippen { animation: kachel-puls .45s ease-out; }
+.k-meer { font-size: 11px; font-style: italic; fill: #8db6d6; text-anchor: middle; letter-spacing: .08em; pointer-events: none; }
+
+.europa-legende { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 10px; font-size: .84rem; color: var(--grau); min-height: 1.4em; }
+.europa-legende i { display: inline-block; width: 12px; height: 12px; border-radius: 4px; margin-right: 6px; vertical-align: -1px; }
+.europa-legende .leg-hinweis { flex-basis: 100%; font-size: .78rem; font-style: italic; }
+
+/* Steckbrief */
+.europa-steckbrief {
+  border: 1px solid var(--rand); border-radius: var(--radius); overflow: hidden; background: #fff;
+  --farbe: var(--blau);
+}
+@media (min-width: 880px) { .europa-steckbrief { position: sticky; top: 72px; } }
+.sb-start { padding: 20px; }
+.sb-start h3 { margin: 0 0 6px; }
+.sb-start p { margin: 0 0 10px; color: var(--grau); }
+.sb-kopf { display: flex; align-items: center; gap: 14px; padding: 16px 18px; background: var(--farbe); color: #fff; }
+.sb-kopf h3 { margin: 0; color: #fff; font-size: 1.45rem; }
+.sb-kopf p { margin: 2px 0 0; }
+.sb-code {
+  flex: none; width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center;
+  background: rgba(255,255,255,.22); font-family: var(--titel); font-weight: 700; font-size: 1.3rem;
+}
+.sb-inhalt { padding: 16px 18px 18px; }
+.sb-merkmale { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.teil-chip, .janein { font-size: .82rem; font-weight: 700; border-radius: 999px; padding: 3px 10px; }
+.teil-chip { background: color-mix(in srgb, var(--farbe) 15%, #fff); color: color-mix(in srgb, var(--farbe) 75%, #000); }
+.janein.ja { background: var(--richtig-hell); color: var(--richtig); }
+.janein.nein { background: var(--hintergrund); color: var(--grau); }
+.sb-fakt { margin: 0 0 12px; background: var(--hintergrund); border-radius: 12px; padding: 12px 14px; line-height: 1.45; }
+.sb-fakt span { display: block; font-family: var(--titel); font-weight: 700; color: var(--navy); margin-bottom: 2px; }
+.sb-hinweis { margin: 0; font-size: .82rem; color: var(--grau); }
+
+/* Sperre über der Kachelkarte */
+.europa-sperre {
+  position: absolute; inset: 0; display: grid; place-items: center; padding: 16px; z-index: 3;
+  background: rgba(245,247,250,.55); backdrop-filter: blur(2.5px);
+  transition: opacity .8s ease .5s, backdrop-filter .8s ease .5s;
+}
+.sperre-karte {
+  max-width: 400px; text-align: center; background: #fff; border-radius: var(--radius);
+  padding: 26px 24px 22px; box-shadow: 0 16px 40px rgba(18,53,91,.18); border: 1px solid var(--rand);
+}
+.sperre-karte h3 { margin: 8px 0 6px; font-size: 1.35rem; }
+.sperre-karte p { margin: 0 0 14px; color: var(--grau); }
+.sperre-karte .knopf { margin-top: 4px; }
+.grosses-schloss { width: 62px; height: 74px; color: var(--navy); overflow: visible; }
+.grosses-schloss .buegel { transform-box: fill-box; transform-origin: 85% 100%; transition: transform .45s cubic-bezier(.3,1.6,.5,1); }
+.europa-sperre:not(.oeffnen) .grosses-schloss { animation: schloss-wippen 3.2s ease-in-out infinite; }
+@keyframes schloss-wippen { 0%, 90%, 100% { transform: rotate(0); } 93% { transform: rotate(-7deg); } 96% { transform: rotate(6deg); } }
+.sperre-punkte { display: flex; justify-content: center; gap: 6px; margin-bottom: 14px; }
+.sperre-punkte i { width: 14px; height: 14px; border-radius: 50%; background: #e4e9f0; transition: background .4s, transform .4s; }
+.sperre-punkte i.an { background: var(--farbe); transform: scale(1.1); }
+
+/* Öffnen: Bügel springt hoch, Schloss fällt, Schleier verschwindet */
+.europa-sperre[hidden] { display: none; }
+.europa-sperre.oeffnen { opacity: 0; backdrop-filter: blur(0); pointer-events: none; }
+.europa-sperre.oeffnen .buegel { transform: translateY(-14px) rotate(-28deg); }
+.europa-sperre.oeffnen .sperre-karte { animation: sperre-weg 1.1s .45s cubic-bezier(.5,0,.75,0) forwards; }
+@keyframes sperre-weg {
+  0% { transform: translateY(0) rotate(0); opacity: 1; }
+  25% { transform: translateY(-10px) rotate(-2deg); opacity: 1; }
+  100% { transform: translateY(160px) rotate(8deg) scale(.85); opacity: 0; }
+}
+.europa-bereich.gesperrt .kachelkarte-huelle { filter: saturate(.7); }
+
+/* Banner */
+.freischalt-banner {
+  position: fixed; left: 50%; top: 16px; z-index: 60; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 14px; width: min(560px, calc(100% - 24px));
+  background: linear-gradient(120deg, #1b2f6b, #2a9d8f); color: #fff; border-radius: 18px;
+  padding: 12px 14px 12px 16px; box-shadow: 0 18px 40px rgba(18,53,91,.35);
+}
+.freischalt-banner[hidden] { display: none; }
+.banner-symbol { font-size: 2rem; line-height: 1; animation: drehen 6s linear infinite; }
+.banner-text { flex: 1; }
+.banner-text small { display: block; font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; opacity: .85; }
+.banner-text strong { font-family: var(--titel); font-size: 1.35rem; }
+.banner-knopf { margin: 0; padding: 8px 14px; font-size: .95rem; background: #fff; color: var(--navy); }
+.banner-knopf:hover { background: var(--blau-hell); }
+.banner-zu { font: inherit; font-size: 1.4rem; line-height: 1; background: none; border: none; color: #fff; cursor: pointer; opacity: .8; padding: 4px 6px; }
+.freischalt-banner.banner-rein { animation: banner-rein .7s cubic-bezier(.2,1.4,.4,1); }
+@keyframes banner-rein { from { transform: translate(-50%, -140%); opacity: 0; } to { transform: translate(-50%, 0); opacity: 1; } }
+@media (max-width: 520px) { .banner-knopf { display: none; } .europa-fortschritt { margin-left: 0; } }
+
+nav a.gesperrt-link { color: var(--grau); }
+nav a.gesperrt-link .schloss { margin-right: 2px; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }
