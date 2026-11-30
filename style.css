@@ -921,12 +921,19 @@ nav a.gesperrt-link, nav a.nav-knopf.gesperrt { opacity: .7; }
 .europa-quiz-aufruf { margin-top: 28px; background: #1b2f6b linear-gradient(120deg, rgba(42,157,143,.75), rgba(27,47,107,0)); }
 
 /* ---------- Kleiner Knopf für Lehrkräfte ---------- */
-.lehrkraft { margin-top: 14px; }
-.lehr-knopf {
-  font: inherit; font-size: .75rem; color: var(--grau); background: none; cursor: pointer;
-  border: 1px dashed #c3ccd7; border-radius: 999px; padding: 3px 12px; opacity: .75;
+.lehrkraft {
+  margin: 18px auto 0; display: flex; width: fit-content; max-width: 100%; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center;
+  background: #fff; border: 1px solid #d5dde7; border-radius: 14px; padding: 8px 10px 8px 14px;
+  box-shadow: 0 2px 8px rgba(20, 40, 80, .06);
 }
-.lehr-knopf:hover { opacity: 1; color: var(--navy); border-color: var(--navy); }
+.lehr-label { font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--grau); }
+.lehr-knopf {
+  font: inherit; font-size: .85rem; font-weight: 600; color: var(--navy); background: #eef3fa; cursor: pointer;
+  border: 1.5px solid var(--navy); border-radius: 999px; padding: 6px 16px;
+  display: inline-flex; align-items: center; gap: 7px; transition: background .15s, color .15s;
+}
+.lehr-knopf::before { content: "🔑"; font-size: 1rem; line-height: 1; }
+.lehr-knopf:hover, .lehr-knopf:focus-visible { background: var(--navy); color: #fff; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
