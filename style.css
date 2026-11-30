@@ -679,7 +679,7 @@ header.kopf-europa {
   background: linear-gradient(90deg, #2a9d8f, #3a5fc9); transition: width .6s cubic-bezier(.2,.8,.2,1); }
 
 .europa-raster { display: grid; gap: 18px; grid-template-columns: 1fr; align-items: start; }
-@media (min-width: 880px) { .europa-raster { grid-template-columns: 1.45fr 1fr; } }
+@media (min-width: 880px) { .europa-raster { grid-template-columns: 1.75fr 1fr; } }
 #kachelkarte { display: block; width: 100%; height: auto; overflow: visible; }
 
 .kachel { cursor: pointer; --kfarbe: #d5dbe3; outline: none; }
@@ -803,6 +803,55 @@ header.kopf-europa {
 
 nav a.gesperrt-link { color: var(--grau); }
 nav a.gesperrt-link .schloss { margin-right: 2px; }
+
+/* ---------- Echte Europakarte (ersetzt die Kacheln) ---------- */
+#kachelkarte { border-radius: 12px; overflow: hidden; }
+#kachelkarte .andere { fill: #e9e9e2; stroke: #fff; stroke-width: .6; }
+.k-normal .k-form { stroke: #fff; stroke-width: .8; stroke-linejoin: round; }
+.k-flaeche-klein { stroke-width: .4 !important; }
+.k-punkt { stroke: #fff; stroke-width: 1.6; }
+.kachel text { paint-order: stroke; stroke: rgba(0,0,0,.32); stroke-width: 2.6px; stroke-linejoin: round; }
+.kachel.hell text { stroke: rgba(255,255,255,.85); }
+.k-normal .k-code { font-size: 19px; }
+.k-klein .k-code { font-size: 8.6px; stroke-width: 1.6px; }
+.k-normal .k-schloss { font-size: 20px; }
+.kachel .k-haken { font-size: 13px; }
+.kachel .k-hier { font-size: 10px; stroke: rgba(0,0,0,.55); letter-spacing: .04em; }
+.kachel.heimat .k-form { stroke: #f2b51b; stroke-width: 2; }
+.kachel.nachbar:not(.nachbar-offen) .k-form { stroke: #c4cdd8; stroke-dasharray: 3 2; }
+.kachel.aktiv .k-form { stroke: var(--navy); stroke-width: 2.2; }
+.kachel:focus-visible .k-form { stroke: var(--navy); stroke-width: 2; }
+.k-meer { font-size: 16px; }
+/* Aufdecken auf der echten Karte: Land „ploppt“ hoch und färbt sich */
+.kachel.aufdecken { animation: land-aufdecken .7s cubic-bezier(.3,1.5,.5,1); }
+@keyframes land-aufdecken {
+  0% { transform: scale(1); filter: brightness(1); }
+  35% { transform: scale(.9); filter: brightness(1.6); }
+  70% { transform: scale(1.06); filter: brightness(1.15); }
+  100% { transform: scale(1); filter: brightness(1); }
+}
+
+/* ---------- Vergleich: Reiter ---------- */
+.vergleich-reiter { display: flex; gap: 8px; margin: 0 0 14px; flex-wrap: wrap; }
+.reiter {
+  font: inherit; font-weight: 700; cursor: pointer; border-radius: 12px; padding: 8px 16px;
+  border: 2px solid var(--rand); background: #fff; color: var(--navy); display: inline-flex; align-items: center; gap: 8px;
+  transition: all .2s;
+}
+.reiter:hover { border-color: var(--blau); }
+.reiter[aria-selected="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+.reiter.gesperrt { color: var(--grau); background: var(--hintergrund); }
+.reiter-zahl { font-size: .78rem; background: rgba(127,140,160,.18); border-radius: 999px; padding: 1px 8px; }
+.reiter[aria-selected="true"] .reiter-zahl { background: rgba(255,255,255,.22); }
+td.mitte, th:has(.sortieren[data-schluessel="eu"]), th:has(.sortieren[data-schluessel="euro"]) { text-align: center; }
+td.mitte { font-weight: 700; color: var(--richtig); }
+.fussnote { color: var(--grau); font-weight: 700; }
+.tabellen-hinweis { font-size: .82rem; color: var(--grau); margin: 10px 2px 0; }
+#vergleich-europa .teil-chip { white-space: nowrap; }
+.mini-balken i.ueberlang {
+  -webkit-mask: linear-gradient(90deg, #000 82%, transparent 82% 86%, #000 86% 90%, transparent 90% 94%, #000 94%);
+          mask: linear-gradient(90deg, #000 82%, transparent 82% 86%, #000 86% 90%, transparent 90% 94%, #000 94%);
+}
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
