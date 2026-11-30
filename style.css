@@ -687,6 +687,7 @@ header.kopf-europa {
   fill: var(--kfarbe); stroke: #fff; stroke-width: 2;
   transition: fill .55s ease, stroke .2s, filter .2s; transition-delay: inherit;
 }
+.beschriftung { pointer-events: none; }
 .kachel text { pointer-events: none; text-anchor: middle; fill: #fff; transition: opacity .25s, fill .4s; }
 .kachel .k-code { font-family: var(--titel); font-weight: 700; }
 .k-klein .k-code { font-size: 9.5px; font-family: "Source Sans 3", system-ui, sans-serif; }
@@ -852,6 +853,80 @@ td.mitte { font-weight: 700; color: var(--richtig); }
   -webkit-mask: linear-gradient(90deg, #000 82%, transparent 82% 86%, #000 86% 90%, transparent 90% 94%, #000 94%);
           mask: linear-gradient(90deg, #000 82%, transparent 82% 86%, #000 86% 90%, transparent 90% 94%, #000 94%);
 }
+
+/* ---------- Zoom auf der Europakarte ---------- */
+.karten-rahmen { position: relative; border-radius: 12px; overflow: hidden; }
+#kachelkarte { touch-action: pan-x pan-y; cursor: default; user-select: none; -webkit-user-select: none; }
+#kachelkarte.gezoomt { touch-action: none; cursor: grab; }
+#kachelkarte.ziehen { cursor: grabbing; }
+#kachelkarte .k-form, #kachelkarte .andere { vector-effect: non-scaling-stroke; }
+/* Beschriftungen wachsen beim Zoomen nur sanft mit (--z = Wurzel aus dem Zoom) */
+#kachelkarte .k-normal .k-code { font-size: calc(19px / var(--z, 1)); stroke-width: calc(2.6px / var(--z, 1)); }
+#kachelkarte .k-klein .k-code { font-size: calc(8.6px / var(--z, 1)); stroke-width: calc(1.6px / var(--z, 1)); }
+#kachelkarte .k-normal .k-schloss { font-size: calc(20px / var(--z, 1)); }
+#kachelkarte .k-haken { font-size: calc(13px / var(--z, 1)); }
+#kachelkarte .k-hier { font-size: calc(10px / var(--z, 1)); }
+#kachelkarte .k-meer { font-size: calc(16px / var(--z, 1)); }
+#kachelkarte .k-punkt { r: calc(10px / var(--z, 1)); }
+.zoom-knoepfe {
+  position: absolute; right: 10px; top: 10px; display: flex; flex-direction: column; align-items: center; gap: 4px;
+  background: rgba(255,255,255,.92); border: 1px solid var(--rand); border-radius: 12px; padding: 5px;
+  box-shadow: 0 4px 14px rgba(18,53,91,.15);
+}
+.zoom-knoepfe button {
+  width: 34px; height: 34px; border-radius: 9px; border: none; background: var(--hintergrund); color: var(--navy);
+  font: inherit; font-size: 1.3rem; font-weight: 700; line-height: 1; cursor: pointer; transition: background .15s;
+}
+.zoom-knoepfe button:hover:not(:disabled) { background: var(--blau-hell); }
+.zoom-knoepfe button:disabled { opacity: .35; cursor: default; }
+#zoom-anzeige { font-size: .7rem; font-weight: 700; color: var(--grau); min-width: 36px; text-align: center; }
+.zoom-hinweis {
+  position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); pointer-events: none;
+  background: rgba(18,53,91,.88); color: #fff; font-size: .85rem; border-radius: 10px; padding: 6px 12px;
+  opacity: 0; transition: opacity .25s; white-space: nowrap;
+}
+.zoom-hinweis.sichtbar { opacity: 1; }
+.zoom-hinweis kbd { font: inherit; font-weight: 700; background: rgba(255,255,255,.18); border-radius: 4px; padding: 0 5px; }
+@media (max-width: 600px) { .zoom-hinweis { white-space: normal; width: 80%; text-align: center; } }
+.zoom-tipp { font-size: .8rem; color: var(--grau); margin: 6px 0 0; }
+.europa-bereich.gesperrt .zoom-knoepfe { display: none; }
+
+/* ---------- Ausführlicher Steckbrief ---------- */
+.sb-daten { grid-template-columns: 1fr 2fr; margin-bottom: 14px; }
+.sb-vergleich { margin-bottom: 14px; }
+.sb-vergleich .vergleich-zeile { grid-template-columns: 74px 1fr 112px; }
+.vergleich-balken i.ueberlang {
+  -webkit-mask: linear-gradient(90deg, #000 82%, transparent 82% 86%, #000 86% 90%, transparent 90% 94%, #000 94%);
+          mask: linear-gradient(90deg, #000 82%, transparent 82% 86%, #000 86% 90%, transparent 90% 94%, #000 94%);
+}
+.sb-fakten { margin-bottom: 14px; }
+.sb-aktionen { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.europa-steckbrief .sb-hinweis + .sb-hinweis { margin-top: 4px; }
+
+/* ---------- Gesperrte Bereiche deutlich ausgrauen ---------- */
+.europa-bereich.gesperrt .europa-werkzeuge,
+.europa-bereich.gesperrt .kachelkarte-huelle,
+.europa-bereich.gesperrt .europa-steckbrief { filter: grayscale(1); opacity: .55; }
+.europa-bereich.gesperrt > h2, .europa-bereich.gesperrt > .einleitung { color: var(--grau); }
+.europa-bereich.gesperrt > h2::after {
+  content: "gesperrt"; margin-left: 10px; vertical-align: middle; font-family: "Source Sans 3", system-ui, sans-serif;
+  font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+  background: #e4e9f0; color: var(--grau); border-radius: 999px; padding: 3px 10px;
+}
+.quiz-aufruf.gesperrt { filter: grayscale(1); }
+.quiz-aufruf.gesperrt h2, .quiz-aufruf.gesperrt p { opacity: .8; }
+#tafel-europa[hidden] { display: none; }
+.reiter.gesperrt { filter: grayscale(1); opacity: .65; }
+nav a.gesperrt-link, nav a.nav-knopf.gesperrt { opacity: .7; }
+.europa-quiz-aufruf { margin-top: 28px; background: #1b2f6b linear-gradient(120deg, rgba(42,157,143,.75), rgba(27,47,107,0)); }
+
+/* ---------- Kleiner Knopf für Lehrkräfte ---------- */
+.lehrkraft { margin-top: 14px; }
+.lehr-knopf {
+  font: inherit; font-size: .75rem; color: var(--grau); background: none; cursor: pointer;
+  border: 1px dashed #c3ccd7; border-radius: 999px; padding: 3px 12px; opacity: .75;
+}
+.lehr-knopf:hover { opacity: 1; color: var(--navy); border-color: var(--navy); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
