@@ -694,7 +694,7 @@ header.kopf-europa {
 .kachel .k-name { font-size: 7.6px; font-weight: 700; letter-spacing: .01em; }
 .kachel .k-schloss { font-family: var(--titel); font-size: 22px; font-weight: 700; fill: #9aa6b4; opacity: 0; }
 .k-klein .k-schloss { font-size: 12px; }
-.kachel .k-haken { font-size: 11px; font-weight: 700; opacity: 0; }
+.kachel .k-haken { opacity: 0; }
 .kachel .k-hier { font-size: 6.6px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; fill: #f2b51b; }
 .kachel.hell text { fill: #5b6876; }
 .kachel.hell .k-hier { fill: #b8860b; }
@@ -816,7 +816,6 @@ nav a.gesperrt-link .schloss { margin-right: 2px; }
 .k-normal .k-code { font-size: 19px; }
 .k-klein .k-code { font-size: 8.6px; stroke-width: 1.6px; }
 .k-normal .k-schloss { font-size: 20px; }
-.kachel .k-haken { font-size: 13px; }
 .kachel .k-hier { font-size: 10px; stroke: rgba(0,0,0,.55); letter-spacing: .04em; }
 .kachel.heimat .k-form { stroke: #f2b51b; stroke-width: 2; }
 .kachel.nachbar:not(.nachbar-offen) .k-form { stroke: #c4cdd8; stroke-dasharray: 3 2; }
@@ -864,7 +863,15 @@ td.mitte { font-weight: 700; color: var(--richtig); }
 #kachelkarte .k-normal .k-code { font-size: calc(19px / var(--z, 1)); stroke-width: calc(2.6px / var(--z, 1)); }
 #kachelkarte .k-klein .k-code { font-size: calc(8.6px / var(--z, 1)); stroke-width: calc(1.6px / var(--z, 1)); }
 #kachelkarte .k-normal .k-schloss { font-size: calc(20px / var(--z, 1)); }
-#kachelkarte .k-haken { font-size: calc(13px / var(--z, 1)); }
+#kachelkarte .k-haken {
+  transform: translate(calc(var(--lx) * 1px + var(--hx, 16px) / var(--z, 1)), calc(var(--ly) * 1px - var(--hy, 8px) / var(--z, 1))) scale(calc(1 / var(--z, 1)));
+  transition: opacity .25s;
+}
+#kachelkarte .k-haken circle { fill: #fff; filter: drop-shadow(0 1px 1.5px rgba(0,0,0,.3)); }
+#kachelkarte .k-haken path { fill: none; stroke: #1b8a5a; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
+.zoom-notiz { margin: 6px 2px 0; font-size: .78rem; color: var(--grau); }
+.zoom-notiz kbd { font: inherit; font-weight: 700; }
+.europa-bereich.gesperrt .zoom-notiz { visibility: hidden; }
 #kachelkarte .k-hier { font-size: calc(10px / var(--z, 1)); }
 #kachelkarte .k-meer { font-size: calc(16px / var(--z, 1)); }
 #kachelkarte .k-punkt { r: calc(10px / var(--z, 1)); }
@@ -957,4 +964,6 @@ nav a.gesperrt-link, nav a.nav-knopf.gesperrt { opacity: .7; }
 }
 .panel-kopf-text { min-width: 0; }
 @media (max-width: 420px) { .flagge { width: 52px; height: 39px; } }
-#kachelkarte .landmasse { fill: #fff; stroke: none; pointer-events: none; }
+/* Beim Zoomen keine Schatten (die würden mitwachsen und als großer Fleck erscheinen) */
+#kachelkarte.gezoomt .kachel.aktiv .k-form { filter: none; }
+#kachelkarte.gezoomt .kachel:hover .k-form, #kachelkarte.gezoomt .kachel:focus-visible .k-form { filter: brightness(1.1); }
